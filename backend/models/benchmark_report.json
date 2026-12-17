@@ -1,0 +1,373 @@
+{
+  "device": "cpu",
+  "embedding_model": "intfloat/multilingual-e5-small",
+  "selected_model": "baseline_tfidf_svm",
+  "dataset": {
+    "total": 1000,
+    "train": 691,
+    "val": 150,
+    "test": 159,
+    "unique_incidents": 466,
+    "zero_incident_leakage": true
+  },
+  "models": {
+    "baseline_tfidf_svm": {
+      "name": "TF-IDF (Word+Char n-grams) + Linear SVM",
+      "val_accuracy": 0.98,
+      "val_macro_f1": 0.9805,
+      "test_accuracy": 0.9937,
+      "test_macro_f1": 0.9937,
+      "train_seconds": 0.73,
+      "avg_inference_ms": 0.024
+    },
+    "proposed_e5_logreg": {
+      "name": "multilingual-e5-small + Logistic Regression",
+      "val_accuracy": 0.98,
+      "val_macro_f1": 0.9797,
+      "test_accuracy": 0.9686,
+      "test_macro_f1": 0.9692,
+      "train_seconds": 0.06,
+      "avg_inference_ms": 1.05
+    }
+  },
+  "urgency_eval": {
+    "test_accuracy": 0.7233,
+    "test_macro_f1": 0.7155
+  },
+  "duplicate_eval": {
+    "top1_incident_recall": 0.4792,
+    "avg_top1_similarity_for_duplicates": 0.9462
+  },
+  "per_department_test": {
+    "Electricity": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 22
+    },
+    "Police and Public Safety": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 20
+    },
+    "Public Health": {
+      "precision": 1.0,
+      "recall": 0.9474,
+      "f1": 0.973,
+      "support": 19
+    },
+    "Public Transport": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 20
+    },
+    "Revenue and Land Records": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 18
+    },
+    "Roads and Infrastructure": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 19
+    },
+    "Sanitation": {
+      "precision": 0.9545,
+      "recall": 1.0,
+      "f1": 0.9767,
+      "support": 21
+    },
+    "Water Supply": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 20
+    }
+  },
+  "confusion_matrix_dept": {
+    "labels": [
+      "Electricity",
+      "Police and Public Safety",
+      "Public Health",
+      "Public Transport",
+      "Revenue and Land Records",
+      "Roads and Infrastructure",
+      "Sanitation",
+      "Water Supply"
+    ],
+    "matrix": [
+      [
+        22,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        20,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        18,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        20,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        18,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        19,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        21,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        20
+      ]
+    ]
+  },
+  "confusion_matrix_urgency": {
+    "labels": [
+      "Critical",
+      "High",
+      "Medium",
+      "Low"
+    ],
+    "matrix": [
+      [
+        39,
+        8,
+        0,
+        2
+      ],
+      [
+        0,
+        30,
+        14,
+        2
+      ],
+      [
+        0,
+        0,
+        27,
+        10
+      ],
+      [
+        0,
+        0,
+        8,
+        19
+      ]
+    ]
+  },
+  "language_wise_test": {
+    "en": {
+      "count": 68,
+      "dept_accuracy": 1.0,
+      "dept_macro_f1": 1.0,
+      "urgency_accuracy": 0.7206
+    },
+    "hi": {
+      "count": 9,
+      "dept_accuracy": 1.0,
+      "dept_macro_f1": 1.0,
+      "urgency_accuracy": 0.4444
+    },
+    "ta": {
+      "count": 27,
+      "dept_accuracy": 1.0,
+      "dept_macro_f1": 1.0,
+      "urgency_accuracy": 0.8148
+    },
+    "tanglish": {
+      "count": 44,
+      "dept_accuracy": 1.0,
+      "dept_macro_f1": 1.0,
+      "urgency_accuracy": 0.8182
+    },
+    "te": {
+      "count": 11,
+      "dept_accuracy": 0.9091,
+      "dept_macro_f1": 0.8095,
+      "urgency_accuracy": 0.3636
+    }
+  },
+  "failure_cases": [
+    {
+      "petition_id": "PET-0046",
+      "language": "te",
+      "text": "Adyar Ward 173 \u0c32\u0c4b \u0c28\u0c46\u0c32 \u0c30\u0c4b\u0c1c\u0c41\u0c32\u0c41\u0c17\u0c3e \u0c26\u0c4b\u0c2e\u0c32 \u0c2b\u0c3e\u0c17\u0c3f\u0c02\u0c17\u0c4d \u0c1a\u0c47\u0c2f\u0c32\u0c47\u0c26\u0c41.",
+      "true_department": "Public Health",
+      "pred_department": "Sanitation",
+      "true_urgency": "Medium",
+      "pred_urgency": "Low",
+      "error_type": "department"
+    },
+    {
+      "petition_id": "PET-0059",
+      "language": "en",
+      "text": "Broken concrete slab over the stormwater drain at Thiruvanmiyur Ward 181 bus stop has exposed sharp iron rods injuring commuters.",
+      "true_department": "Roads and Infrastructure",
+      "pred_department": "Roads and Infrastructure",
+      "true_urgency": "High",
+      "pred_urgency": "Medium",
+      "error_type": "urgency"
+    },
+    {
+      "petition_id": "PET-0259",
+      "language": "en",
+      "text": "Respected Sir/Madam, Manhole cover is missing on Adyar Ward 173 market road with foul sewage overflowing onto the pedestrian walkway. Please resolve soon.",
+      "true_department": "Sanitation",
+      "pred_department": "Sanitation",
+      "true_urgency": "High",
+      "pred_urgency": "Medium",
+      "error_type": "urgency"
+    },
+    {
+      "petition_id": "PET-0261",
+      "language": "tanglish",
+      "text": "T. Nagar Ward 136 PHC hospitl la 5 days ah insulin and rabies injection stock illa, patients thirumbi poraanga.",
+      "true_department": "Public Health",
+      "pred_department": "Public Health",
+      "true_urgency": "High",
+      "pred_urgency": "Medium",
+      "error_type": "urgency"
+    },
+    {
+      "petition_id": "PET-0274",
+      "language": "en",
+      "text": "Faded zebra crossing and missing speed breaker warning sign near T. Nagar Ward 136 college junction.",
+      "true_department": "Roads and Infrastructure",
+      "pred_department": "Roads and Infrastructure",
+      "true_urgency": "Medium",
+      "pred_urgency": "Low",
+      "error_type": "urgency"
+    },
+    {
+      "petition_id": "PET-0347",
+      "language": "te",
+      "text": "Anna Nagar Ward 101 4\u0c35 \u0c35\u0c40\u0c27\u0c3f\u0c32\u0c4b 3 \u0c35\u0c3e\u0c30\u0c3e\u0c32\u0c41\u0c17\u0c3e \u0c30\u0c4b\u0c21\u0c4d\u0c21\u0c41 \u0c2e\u0c30\u0c2e\u0c4d\u0c2e\u0c24\u0c41\u0c32\u0c41 \u0c2a\u0c42\u0c30\u0c4d\u0c24\u0c3f\u0c15\u0c3e\u0c32\u0c47\u0c26\u0c41.",
+      "true_department": "Roads and Infrastructure",
+      "pred_department": "Roads and Infrastructure",
+      "true_urgency": "Medium",
+      "pred_urgency": "Low",
+      "error_type": "urgency"
+    },
+    {
+      "petition_id": "PET-0348",
+      "language": "te",
+      "text": "Anna Nagar Ward 101 4\u0c35 \u0c35\u0c40\u0c27\u0c3f\u0c32\u0c4b 3 \u0c35\u0c3e\u0c30\u0c3e\u0c32\u0c41\u0c17\u0c3e \u0c30\u0c4b\u0c21\u0c4d\u0c21\u0c41 \u0c2e\u0c30\u0c2e\u0c4d\u0c2e\u0c24\u0c41\u0c32\u0c41 \u0c2a\u0c42\u0c30\u0c4d\u0c24\u0c3f\u0c15\u0c3e\u0c32\u0c47\u0c26\u0c41.",
+      "true_department": "Roads and Infrastructure",
+      "pred_department": "Roads and Infrastructure",
+      "true_urgency": "Medium",
+      "pred_urgency": "Low",
+      "error_type": "urgency"
+    },
+    {
+      "petition_id": "PET-0388",
+      "language": "hi",
+      "text": "Anna Nagar Ward 101 \u0905\u0938\u094d\u092a\u0924\u093e\u0932 \u0915\u0947 \u092c\u093e\u0939\u0930 \u0917\u0939\u0930\u0947 \u0917\u0921\u094d\u0922\u094b\u0902 \u0938\u0947 \u090f\u0902\u092c\u0941\u0932\u0947\u0902\u0938 \u0930\u0941\u0915 \u0930\u0939\u0940 \u0939\u0948\u0902 \u0914\u0930 \u0930\u094b\u091c \u0935\u093e\u0939\u0928 \u092b\u093f\u0938\u0932 \u0930\u0939\u0947 \u0939\u0948\u0902\u0964",
+      "true_department": "Roads and Infrastructure",
+      "pred_department": "Roads and Infrastructure",
+      "true_urgency": "High",
+      "pred_urgency": "Medium",
+      "error_type": "urgency"
+    },
+    {
+      "petition_id": "PET-0457",
+      "language": "en",
+      "text": "Blocked main sewer line at Mylapore Ward 125 has pushed human waste back into 15 ground-floor homes, creating an acute biohazard.",
+      "true_department": "Sanitation",
+      "pred_department": "Sanitation",
+      "true_urgency": "Critical",
+      "pred_urgency": "High",
+      "error_type": "urgency"
+    },
+    {
+      "petition_id": "PET-0458",
+      "language": "en",
+      "text": "Respectfully bringing to the notice of the concerned officer: Overflowing raw sewage and medical waste dumped behind Mylapore Ward 125 primary school is flooding the playground and...",
+      "true_department": "Sanitation",
+      "pred_department": "Sanitation",
+      "true_urgency": "Critical",
+      "pred_urgency": "High",
+      "error_type": "urgency"
+    },
+    {
+      "petition_id": "PET-0510",
+      "language": "en",
+      "text": "For your kind information and immediate technical intervention: Blocked main sewer line at Perambur Ward 70 has pushed human waste back into 15 ground-floor homes, creating an acut...",
+      "true_department": "Sanitation",
+      "pred_department": "Sanitation",
+      "true_urgency": "Critical",
+      "pred_urgency": "High",
+      "error_type": "urgency"
+    },
+    {
+      "petition_id": "PET-0511",
+      "language": "ta",
+      "text": "Perambur Ward 70 \u0ba4\u0bca\u0b9f\u0b95\u0bcd\u0b95\u0baa\u0bcd\u0baa\u0bb3\u0bcd\u0bb3\u0bbf \u0baa\u0bbf\u0ba9\u0bcd\u0baa\u0bc1\u0bb1\u0bae\u0bcd \u0b95\u0bb4\u0bbf\u0bb5\u0bc1\u0ba8\u0bc0\u0bb0\u0bcd \u0bae\u0bb1\u0bcd\u0bb1\u0bc1\u0bae\u0bcd \u0bae\u0bb0\u0bc1\u0ba4\u0bcd\u0ba4\u0bc1\u0bb5\u0b95\u0bcd \u0b95\u0bb4\u0bbf\u0bb5\u0bc1\u0b95\u0bb3\u0bcd \u0bb5\u0bb4\u0bbf\u0ba8\u0bcd\u0ba4\u0bcb\u0b9f\u0bc1\u0b95\u0bbf\u0bb1\u0ba4\u0bc1. \u0b95\u0bc1\u0bb4\u0ba8\u0bcd\u0ba4\u0bc8\u0b95\u0bb3\u0bcd \u0b89\u0b9f\u0bb2\u0bcd\u0ba8\u0bb2\u0bae\u0bcd \u0baa\u0bbe\u0ba4\u0bbf\u0b95\u0bcd\u0b95\u0baa\u0bcd\u0baa\u0b9f\u0bc1\u0b95\u0bbf\u0bb1\u0ba4\u0bc1.",
+      "true_department": "Sanitation",
+      "pred_department": "Sanitation",
+      "true_urgency": "Critical",
+      "pred_urgency": "High",
+      "error_type": "urgency"
+    }
+  ]
+}

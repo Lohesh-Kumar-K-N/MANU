@@ -1,0 +1,35 @@
+{
+  "pair_counts": {
+    "val_pairs": 750,
+    "val_positives": 150,
+    "test_pairs": 795,
+    "test_positives": 166
+  },
+  "calibrated_thresholds": {
+    "semantic_only_threshold": 0.92,
+    "context_prob_threshold": 0.375,
+    "context_weights": {
+      "semantic_similarity": 1.1273,
+      "location_match": 2.3237,
+      "location_conflict": -2.3201,
+      "temporal_closeness": 7.5303,
+      "intercept": -7.3536
+    }
+  },
+  "semantic_only": {
+    "val_precision": 0.4255,
+    "val_recall": 0.5333,
+    "val_f1": 0.4734,
+    "test_precision": 0.287,
+    "test_recall": 0.3735,
+    "test_f1": 0.3246
+  },
+  "context_aware": {
+    "val_precision": 0.9146,
+    "val_recall": 1.0,
+    "val_f1": 0.9554,
+    "test_precision": 0.8691,
+    "test_recall": 1.0,
+    "test_f1": 0.93
+  }
+}

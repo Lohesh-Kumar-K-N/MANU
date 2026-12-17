@@ -1,0 +1,32 @@
+{
+  "total_petitions": 1000,
+  "unique_incidents": 466,
+  "splits": {
+    "train": 691,
+    "test": 159,
+    "val": 150
+  },
+  "departments": {
+    "Electricity": 137,
+    "Water Supply": 131,
+    "Roads and Infrastructure": 127,
+    "Public Health": 125,
+    "Sanitation": 124,
+    "Public Transport": 121,
+    "Police and Public Safety": 118,
+    "Revenue and Land Records": 117
+  },
+  "urgencies": {
+    "High": 278,
+    "Critical": 276,
+    "Medium": 231,
+    "Low": 215
+  },
+  "languages": {
+    "en": 432,
+    "tanglish": 246,
+    "ta": 200,
+    "te": 66,
+    "hi": 56
+  }
+}

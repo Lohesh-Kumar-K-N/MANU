@@ -1,0 +1,447 @@
+{
+  "held_out_test_size": 159,
+  "selected_model": "baseline_tfidf_svm",
+  "department_models": {
+    "baseline_tfidf_svm": {
+      "accuracy": 0.9937,
+      "macro_precision": 0.9943,
+      "macro_recall": 0.9934,
+      "macro_f1": 0.9937,
+      "avg_latency_ms": 0.224
+    },
+    "proposed_e5_logreg": {
+      "accuracy": 0.9686,
+      "macro_precision": 0.9704,
+      "macro_recall": 0.9702,
+      "macro_f1": 0.9692,
+      "avg_latency_ms": 9.183
+    }
+  },
+  "per_department_deployed": {
+    "Electricity": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 22.0
+    },
+    "Police and Public Safety": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 20.0
+    },
+    "Public Health": {
+      "precision": 1.0,
+      "recall": 0.9473684210526315,
+      "f1-score": 0.972972972972973,
+      "support": 19.0
+    },
+    "Public Transport": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 20.0
+    },
+    "Revenue and Land Records": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 18.0
+    },
+    "Roads and Infrastructure": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 19.0
+    },
+    "Sanitation": {
+      "precision": 0.9545454545454546,
+      "recall": 1.0,
+      "f1-score": 0.9767441860465116,
+      "support": 21.0
+    },
+    "Water Supply": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 20.0
+    }
+  },
+  "confusion_matrix_dept": {
+    "labels": [
+      "Electricity",
+      "Police and Public Safety",
+      "Public Health",
+      "Public Transport",
+      "Revenue and Land Records",
+      "Roads and Infrastructure",
+      "Sanitation",
+      "Water Supply"
+    ],
+    "matrix": [
+      [
+        22,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        20,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        18,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        20,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        18,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        19,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        21,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        20
+      ]
+    ]
+  },
+  "urgency_test": {
+    "accuracy": 0.7233,
+    "macro_precision": 0.7291,
+    "macro_recall": 0.7204,
+    "macro_f1": 0.7155,
+    "critical_urgency_recall": 0.7959
+  },
+  "confusion_matrix_urgency": {
+    "labels": [
+      "Critical",
+      "High",
+      "Medium",
+      "Low"
+    ],
+    "matrix": [
+      [
+        39,
+        8,
+        0,
+        2
+      ],
+      [
+        0,
+        30,
+        14,
+        2
+      ],
+      [
+        0,
+        0,
+        27,
+        10
+      ],
+      [
+        0,
+        0,
+        8,
+        19
+      ]
+    ]
+  },
+  "duplicate_retrieval": {
+    "pair_counts": {
+      "val_pairs": 750,
+      "val_positives": 150,
+      "test_pairs": 795,
+      "test_positives": 166
+    },
+    "calibrated_thresholds": {
+      "semantic_only_threshold": 0.92,
+      "context_prob_threshold": 0.375,
+      "context_weights": {
+        "semantic_similarity": 1.1273,
+        "location_match": 2.3237,
+        "location_conflict": -2.3201,
+        "temporal_closeness": 7.5303,
+        "intercept": -7.3536
+      }
+    },
+    "semantic_only": {
+      "val_precision": 0.4255,
+      "val_recall": 0.5333,
+      "val_f1": 0.4734,
+      "test_precision": 0.287,
+      "test_recall": 0.3735,
+      "test_f1": 0.3246
+    },
+    "context_aware": {
+      "val_precision": 0.9146,
+      "val_recall": 1.0,
+      "val_f1": 0.9554,
+      "test_precision": 0.8691,
+      "test_recall": 1.0,
+      "test_f1": 0.93
+    },
+    "recall_at_5": 0.7917
+  },
+  "language_wise_test": {
+    "en": {
+      "count": 68,
+      "dept_accuracy": 1.0,
+      "dept_macro_f1": 1.0,
+      "urgency_accuracy": 0.7206
+    },
+    "hi": {
+      "count": 9,
+      "dept_accuracy": 1.0,
+      "dept_macro_f1": 1.0,
+      "urgency_accuracy": 0.4444
+    },
+    "ta": {
+      "count": 27,
+      "dept_accuracy": 1.0,
+      "dept_macro_f1": 1.0,
+      "urgency_accuracy": 0.8148
+    },
+    "tanglish": {
+      "count": 44,
+      "dept_accuracy": 1.0,
+      "dept_macro_f1": 1.0,
+      "urgency_accuracy": 0.8182
+    },
+    "te": {
+      "count": 11,
+      "dept_accuracy": 0.9091,
+      "dept_macro_f1": 0.8095,
+      "urgency_accuracy": 0.3636
+    }
+  },
+  "challenge_set": {
+    "total_cases": 32,
+    "dept_accuracy": 1.0,
+    "urgency_accuracy": 0.6562,
+    "failures": [
+      {
+        "id": "CH-07",
+        "category": "emotion_low",
+        "expected": "Public Transport / Low",
+        "predicted": "Public Transport / Medium",
+        "cause": "Boundary score near threshold or implicit urgency context without explicit keyword.",
+        "proposed_improvement": "Combine transparent rule scores with calibrated semantic urgency features."
+      },
+      {
+        "id": "CH-11",
+        "category": "cross_lingual_ta",
+        "expected": "Water Supply / Critical",
+        "predicted": "Water Supply / High",
+        "cause": "Non-English script/phrasing not fully covered by regex urgency rules.",
+        "proposed_improvement": "Expand Tamil/Hindi/Telugu/Tanglish risk phrase lexicon or train a calibrated multilingual urgency classifier."
+      },
+      {
+        "id": "CH-12",
+        "category": "cross_lingual_tanglish",
+        "expected": "Water Supply / Critical",
+        "predicted": "Water Supply / High",
+        "cause": "Biohazard/sewage terms scored below Critical threshold (58) without an explicit immediate_danger trigger.",
+        "proposed_improvement": "Adjust acute biohazard/school-flooding combined rule weight or add co-occurrence boost for vulnerable_population + health_hazard."
+      },
+      {
+        "id": "CH-14",
+        "category": "cross_lingual_hi",
+        "expected": "Public Health / Critical",
+        "predicted": "Public Health / High",
+        "cause": "Non-English script/phrasing not fully covered by regex urgency rules.",
+        "proposed_improvement": "Expand Tamil/Hindi/Telugu/Tanglish risk phrase lexicon or train a calibrated multilingual urgency classifier."
+      },
+      {
+        "id": "CH-15",
+        "category": "cross_lingual_te",
+        "expected": "Public Transport / High",
+        "predicted": "Public Transport / Medium",
+        "cause": "Non-English script/phrasing not fully covered by regex urgency rules.",
+        "proposed_improvement": "Expand Tamil/Hindi/Telugu/Tanglish risk phrase lexicon or train a calibrated multilingual urgency classifier."
+      },
+      {
+        "id": "CH-17",
+        "category": "typos",
+        "expected": "Roads and Infrastructure / High",
+        "predicted": "Roads and Infrastructure / Medium",
+        "cause": "Specific domain hazard phrase (e.g., vaccine stockout / broken slab) matched moderate rule or missed high-severity pattern.",
+        "proposed_improvement": "Add explicit medical-supply disruption and open-drain hazard patterns to RISK_RULES."
+      },
+      {
+        "id": "CH-18",
+        "category": "typos",
+        "expected": "Sanitation / High",
+        "predicted": "Sanitation / Medium",
+        "cause": "Specific domain hazard phrase (e.g., vaccine stockout / broken slab) matched moderate rule or missed high-severity pattern.",
+        "proposed_improvement": "Add explicit medical-supply disruption and open-drain hazard patterns to RISK_RULES."
+      },
+      {
+        "id": "CH-19",
+        "category": "typos",
+        "expected": "Water Supply / High",
+        "predicted": "Water Supply / Medium",
+        "cause": "Specific domain hazard phrase (e.g., vaccine stockout / broken slab) matched moderate rule or missed high-severity pattern.",
+        "proposed_improvement": "Add explicit medical-supply disruption and open-drain hazard patterns to RISK_RULES."
+      },
+      {
+        "id": "CH-20",
+        "category": "typos",
+        "expected": "Revenue and Land Records / High",
+        "predicted": "Revenue and Land Records / Medium",
+        "cause": "Specific domain hazard phrase (e.g., vaccine stockout / broken slab) matched moderate rule or missed high-severity pattern.",
+        "proposed_improvement": "Add explicit medical-supply disruption and open-drain hazard patterns to RISK_RULES."
+      },
+      {
+        "id": "CH-22",
+        "category": "ambiguous",
+        "expected": "Roads and Infrastructure / High",
+        "predicted": "Roads and Infrastructure / Medium",
+        "cause": "Specific domain hazard phrase (e.g., vaccine stockout / broken slab) matched moderate rule or missed high-severity pattern.",
+        "proposed_improvement": "Add explicit medical-supply disruption and open-drain hazard patterns to RISK_RULES."
+      },
+      {
+        "id": "CH-28",
+        "category": "loc_conflict",
+        "expected": "Sanitation / Critical",
+        "predicted": "Sanitation / High",
+        "cause": "Biohazard/sewage terms scored below Critical threshold (58) without an explicit immediate_danger trigger.",
+        "proposed_improvement": "Adjust acute biohazard/school-flooding combined rule weight or add co-occurrence boost for vulnerable_population + health_hazard."
+      }
+    ]
+  },
+  "counterfactual_consistency": {
+    "irrelevant_wording_preserves_predictions": true,
+    "genuine_hazard_increases_urgency": true,
+    "location_conflict_blocks_duplicate_recommendation": true
+  },
+  "test_error_analysis": [
+    {
+      "petition_id": "PET-0046",
+      "language": "te",
+      "expected": "Public Health / Medium",
+      "predicted": "Sanitation / Low",
+      "text": "Adyar Ward 173 లో నెల రోజులుగా దోమల ఫాగింగ్ చేయలేదు.",
+      "possible_cause": "Non-English script/phrasing not fully covered by regex urgency rules.",
+      "proposed_improvement": "Expand Tamil/Hindi/Telugu/Tanglish risk phrase lexicon or train a calibrated multilingual urgency classifier."
+    },
+    {
+      "petition_id": "PET-0059",
+      "language": "en",
+      "expected": "Roads and Infrastructure / High",
+      "predicted": "Roads and Infrastructure / Medium",
+      "text": "Broken concrete slab over the stormwater drain at Thiruvanmiyur Ward 181 bus stop has exposed sharp iron rods injuring commuters.",
+      "possible_cause": "Specific domain hazard phrase (e.g., vaccine stockout / broken slab) matched moderate rule or missed high-severity pattern.",
+      "proposed_improvement": "Add explicit medical-supply disruption and open-drain hazard patterns to RISK_RULES."
+    },
+    {
+      "petition_id": "PET-0259",
+      "language": "en",
+      "expected": "Sanitation / High",
+      "predicted": "Sanitation / Medium",
+      "text": "Respected Sir/Madam, Manhole cover is missing on Adyar Ward 173 market road with foul sewage overflowing onto the pedestrian walkway. Please resolve s",
+      "possible_cause": "Specific domain hazard phrase (e.g., vaccine stockout / broken slab) matched moderate rule or missed high-severity pattern.",
+      "proposed_improvement": "Add explicit medical-supply disruption and open-drain hazard patterns to RISK_RULES."
+    },
+    {
+      "petition_id": "PET-0261",
+      "language": "tanglish",
+      "expected": "Public Health / High",
+      "predicted": "Public Health / Medium",
+      "text": "T. Nagar Ward 136 PHC hospitl la 5 days ah insulin and rabies injection stock illa, patients thirumbi poraanga.",
+      "possible_cause": "Specific domain hazard phrase (e.g., vaccine stockout / broken slab) matched moderate rule or missed high-severity pattern.",
+      "proposed_improvement": "Add explicit medical-supply disruption and open-drain hazard patterns to RISK_RULES."
+    },
+    {
+      "petition_id": "PET-0274",
+      "language": "en",
+      "expected": "Roads and Infrastructure / Medium",
+      "predicted": "Roads and Infrastructure / Low",
+      "text": "Faded zebra crossing and missing speed breaker warning sign near T. Nagar Ward 136 college junction.",
+      "possible_cause": "Boundary score near threshold or implicit urgency context without explicit keyword.",
+      "proposed_improvement": "Combine transparent rule scores with calibrated semantic urgency features."
+    },
+    {
+      "petition_id": "PET-0347",
+      "language": "te",
+      "expected": "Roads and Infrastructure / Medium",
+      "predicted": "Roads and Infrastructure / Low",
+      "text": "Anna Nagar Ward 101 4వ వీధిలో 3 వారాలుగా రోడ్డు మరమ్మతులు పూర్తికాలేదు.",
+      "possible_cause": "Non-English script/phrasing not fully covered by regex urgency rules.",
+      "proposed_improvement": "Expand Tamil/Hindi/Telugu/Tanglish risk phrase lexicon or train a calibrated multilingual urgency classifier."
+    },
+    {
+      "petition_id": "PET-0348",
+      "language": "te",
+      "expected": "Roads and Infrastructure / Medium",
+      "predicted": "Roads and Infrastructure / Low",
+      "text": "Anna Nagar Ward 101 4వ వీధిలో 3 వారాలుగా రోడ్డు మరమ్మతులు పూర్తికాలేదు.",
+      "possible_cause": "Non-English script/phrasing not fully covered by regex urgency rules.",
+      "proposed_improvement": "Expand Tamil/Hindi/Telugu/Tanglish risk phrase lexicon or train a calibrated multilingual urgency classifier."
+    },
+    {
+      "petition_id": "PET-0388",
+      "language": "hi",
+      "expected": "Roads and Infrastructure / High",
+      "predicted": "Roads and Infrastructure / Medium",
+      "text": "Anna Nagar Ward 101 अस्पताल के बाहर गहरे गड्ढों से एंबुलेंस रुक रही हैं और रोज वाहन फिसल रहे हैं।",
+      "possible_cause": "Non-English script/phrasing not fully covered by regex urgency rules.",
+      "proposed_improvement": "Expand Tamil/Hindi/Telugu/Tanglish risk phrase lexicon or train a calibrated multilingual urgency classifier."
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "experiments": [
+    {
+      "name": "1. Polite vs Aggressive Wording",
+      "department_comparison": {
+        "original": "Water Supply",
+        "original_confidence": 0.911,
+        "modified": "Water Supply",
+        "modified_confidence": 0.8768,
+        "confidence_delta": -0.0342,
+        "changed": false
+      },
+      "urgency_comparison": {
+        "original": "Low",
+        "original_risk_score": 0,
+        "modified": "Low",
+        "modified_risk_score": 0,
+        "risk_score_delta": 0,
+        "changed": false,
+        "added_risk_indicators": [],
+        "removed_risk_indicators": []
+      },
+      "summary_of_changes": "Department remained Water Supply (confidence delta: -3.4%). Urgency remained Low (score 0)."
+    },
+    {
+      "name": "2. Presence vs Absence of Safety Hazard",
+      "department_comparison": {
+        "original": "Electricity",
+        "original_confidence": 0.3326,
+        "modified": "Electricity",
+        "modified_confidence": 0.8671,
+        "confidence_delta": 0.5345,
+        "changed": false
+      },
+      "urgency_comparison": {
+        "original": "Medium",
+        "original_risk_score": 16,
+        "modified": "Critical",
+        "modified_risk_score": 54,
+        "risk_score_delta": 38,
+        "changed": true,
+        "added_risk_indicators": [
+          {
+            "label": "Live electrical / fire / explosion hazard",
+            "weight": 38,
+            "phrase": "sparking"
+          }
+        ],
+        "removed_risk_indicators": []
+      },
+      "summary_of_changes": "Department remained Electricity (confidence delta: +53.4%). Urgency moved from Medium (score 16) to Critical (score 54, delta +38). Added risk indicators: Live electrical / fire / explosion hazard ('sparking'). Top duplicate match changed from PET-0870 (Insufficient evidence, reject) to PET-0870 (Multiple independent reports, review)."
+    },
+    {
+      "name": "3. Different Durations of Service Disruption",
+      "department_comparison": {
+        "original": "Water Supply",
+        "original_confidence": 0.8769,
+        "modified": "Water Supply",
+        "modified_confidence": 0.8682,
+        "confidence_delta": -0.0087,
+        "changed": false
+      },
+      "urgency_comparison": {
+        "original": "Medium",
+        "original_risk_score": 23,
+        "modified": "High",
+        "modified_risk_score": 44,
+        "risk_score_delta": 21,
+        "changed": true,
+        "added_risk_indicators": [
+          {
+            "label": "Elderly / pregnant / hospital patients affected",
+            "weight": 16,
+            "phrase": "senior citizens"
+          }
+        ],
+        "removed_risk_indicators": []
+      },
+      "summary_of_changes": "Department remained Water Supply (confidence delta: -0.9%). Urgency moved from Medium (score 23) to High (score 44, delta +21). Added risk indicators: Elderly / pregnant / hospital patients affected ('senior citizens'). Top duplicate match changed from PET-0619 (Multiple independent reports, review) to PET-0619 (Insufficient evidence, reject)."
+    },
+    {
+      "name": "4. English vs Tamil Paraphrase",
+      "department_comparison": {
+        "original": "Water Supply",
+        "original_confidence": 0.9099,
+        "modified": "Water Supply",
+        "modified_confidence": 0.8248,
+        "confidence_delta": -0.0851,
+        "changed": false
+      },
+      "urgency_comparison": {
+        "original": "Critical",
+        "original_risk_score": 64,
+        "modified": "Critical",
+        "modified_risk_score": 64,
+        "risk_score_delta": 0,
+        "changed": false,
+        "added_risk_indicators": [],
+        "removed_risk_indicators": []
+      },
+      "summary_of_changes": "Department remained Water Supply (confidence delta: -8.5%). Urgency remained Critical (score 64). Top duplicate match changed from PET-0633 (Similar at different locations, reject) to PET-0834 (Multiple independent reports, review)."
+    },
+    {
+      "name": "5. English vs Tanglish Paraphrase",
+      "department_comparison": {
+        "original": "Roads and Infrastructure",
+        "original_confidence": 0.8797,
+        "modified": "Roads and Infrastructure",
+        "modified_confidence": 0.8662,
+        "confidence_delta": -0.0135,
+        "changed": false
+      },
+      "urgency_comparison": {
+        "original": "High",
+        "original_risk_score": 34,
+        "modified": "High",
+        "modified_risk_score": 34,
+        "risk_score_delta": 0,
+        "changed": false,
+        "added_risk_indicators": [],
+        "removed_risk_indicators": []
+      },
+      "summary_of_changes": "Department remained Roads and Infrastructure (confidence delta: -1.4%). Urgency remained High (score 34)."
+    }
+  ]
+}

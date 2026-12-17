@@ -1,0 +1,290 @@
+[
+  {
+    "id": "CH-01",
+    "category": "negation",
+    "lang": "en",
+    "dept": "Electricity",
+    "urgency": "Low",
+    "loc": "Adyar Ward 173",
+    "text": "There is no sparking, no fire, and no power outage; just requesting replacement of a rusted padlock on our EB meter box in Adyar Ward 173."
+  },
+  {
+    "id": "CH-02",
+    "category": "negation",
+    "lang": "en",
+    "dept": "Water Supply",
+    "urgency": "Low",
+    "loc": "Mylapore Ward 125",
+    "text": "No water leak or contamination has occurred. Kindly update the owner name on the water tax card in Mylapore Ward 125."
+  },
+  {
+    "id": "CH-03",
+    "category": "negation",
+    "lang": "tanglish",
+    "dept": "Electricity",
+    "urgency": "Low",
+    "loc": "Tambaram East",
+    "text": "Tambaram East la current problem ethuvum illa, fire um illa, meter box door lock mattum loose ah iruku."
+  },
+  {
+    "id": "CH-04",
+    "category": "negation",
+    "lang": "en",
+    "dept": "Police and Public Safety",
+    "urgency": "Low",
+    "loc": "T. Nagar Ward 136",
+    "text": "No crime or emergency occurred; requesting passport police verification status in T. Nagar Ward 136."
+  },
+  {
+    "id": "CH-05",
+    "category": "negation",
+    "lang": "en",
+    "dept": "Public Health",
+    "urgency": "Low",
+    "loc": "Velachery Ward 179",
+    "text": "There is no disease outbreak; just asking for the date of the next routine child immunization camp in Velachery Ward 179."
+  },
+  {
+    "id": "CH-06",
+    "category": "emotion_low",
+    "lang": "en",
+    "dept": "Revenue and Land Records",
+    "urgency": "Low",
+    "loc": "Chromepet Ward 12",
+    "text": "URGENT EMERGENCY PLEASE HELP IMMEDIATELY!! This is ruining my life! Fix a minor spelling correction in my father's initial on the income certificate at Chromepet Ward 12!"
+  },
+  {
+    "id": "CH-07",
+    "category": "emotion_low",
+    "lang": "tanglish",
+    "dept": "Public Transport",
+    "urgency": "Low",
+    "loc": "Porur Main Road",
+    "text": "Romba tension ah iruku!! Please udane paarunga!! Porur Main Road bus stop la timing board mattum vecha nalla irukum, bus ellam regular ah varuthu."
+  },
+  {
+    "id": "CH-08",
+    "category": "calm_critical",
+    "lang": "en",
+    "dept": "Electricity",
+    "urgency": "Critical",
+    "loc": "Anna Nagar Ward 101",
+    "text": "Respectfully bringing to notice: a live 11kV overhead electric wire snapped and is sparking on the wet road outside Government School in Anna Nagar Ward 101."
+  },
+  {
+    "id": "CH-09",
+    "category": "calm_critical",
+    "lang": "en",
+    "dept": "Water Supply",
+    "urgency": "Critical",
+    "loc": "Royapuram Ward 52",
+    "text": "For your kind technical intervention: sewage water is mixing into the drinking water pipeline in Royapuram Ward 52 for 3 days and children are vomiting."
+  },
+  {
+    "id": "CH-10",
+    "category": "emotion_high",
+    "lang": "en",
+    "dept": "Sanitation",
+    "urgency": "High",
+    "loc": "Kodambakkam Ward 130",
+    "text": "Garbage has not been collected in Kodambakkam Ward 130 for 9 days; rotting heaps are blocking the lane and breeding mosquitoes."
+  },
+  {
+    "id": "CH-11",
+    "category": "cross_lingual_ta",
+    "lang": "ta",
+    "dept": "Water Supply",
+    "urgency": "Critical",
+    "loc": "Adyar Ward 173",
+    "text": "Adyar Ward 173 பகுதியில் குடிநீர் குழாயில் கழிவுநீர் கலந்து வருகிறது, குழந்தைகள் வாந்தியால் பாதிக்கப்பட்டுள்ளனர்."
+  },
+  {
+    "id": "CH-12",
+    "category": "cross_lingual_tanglish",
+    "lang": "tanglish",
+    "dept": "Water Supply",
+    "urgency": "Critical",
+    "loc": "Adyar Ward 173",
+    "text": "Adyar Ward 173 la drinking water pipe la sewage mix aaguthu 3 days ah, pasanga vomiting panraanga."
+  },
+  {
+    "id": "CH-13",
+    "category": "cross_lingual_ta",
+    "lang": "ta",
+    "dept": "Electricity",
+    "urgency": "Critical",
+    "loc": "Guindy Industrial Estate",
+    "text": "Guindy Industrial Estate பள்ளி அருகே உயர்மின்னழுத்த கம்பி அறுந்து தீப்பொறி பறக்கிறது, உயிர் ஆபத்து உள்ளது."
+  },
+  {
+    "id": "CH-14",
+    "category": "cross_lingual_hi",
+    "lang": "hi",
+    "dept": "Public Health",
+    "urgency": "Critical",
+    "loc": "Perambur Ward 70",
+    "text": "Perambur Ward 70 में 48 घंटे में डेंगू बुखार के 14 मरीज अस्पताल में भर्ती हुए हैं, तुरंत मेडिकल कैंप भेजें।"
+  },
+  {
+    "id": "CH-15",
+    "category": "cross_lingual_te",
+    "lang": "te",
+    "dept": "Public Transport",
+    "urgency": "High",
+    "loc": "Tambaram East",
+    "text": "Tambaram East మీదుగా వెళ్లే ఉదయం బస్సులు 4 రోజులుగా రద్దు చేయబడ్డాయి, విద్యార్థులు ఇబ్బంది పడుతున్నారు."
+  },
+  {
+    "id": "CH-16",
+    "category": "typos",
+    "lang": "en",
+    "dept": "Electricity",
+    "urgency": "Critical",
+    "loc": "Madipakkam Ward 188",
+    "text": "Tansformer at Madipakkam Ward 188 caught fire and thick smoke near schol, live wire sparking!"
+  },
+  {
+    "id": "CH-17",
+    "category": "typos",
+    "lang": "en",
+    "dept": "Roads and Infrastructure",
+    "urgency": "High",
+    "loc": "Velachery Ward 179",
+    "text": "Deep waterloged pothols outside Velachery Ward 179 hospitl gate blocking ambulnce."
+  },
+  {
+    "id": "CH-18",
+    "category": "typos",
+    "lang": "en",
+    "dept": "Sanitation",
+    "urgency": "High",
+    "loc": "Ambattur Ward 84",
+    "text": "Garbge not collected in Ambattur Ward 84 for 9 days and mosqitos breeding in open dranage."
+  },
+  {
+    "id": "CH-19",
+    "category": "typos",
+    "lang": "tanglish",
+    "dept": "Water Supply",
+    "urgency": "High",
+    "loc": "Sholinganallur OMR",
+    "text": "Sholinganallur OMR la 6 days ah metro watr eh varala, old age home romba suffer aaguthu."
+  },
+  {
+    "id": "CH-20",
+    "category": "typos",
+    "lang": "en",
+    "dept": "Revenue and Land Records",
+    "urgency": "High",
+    "loc": "Chromepet Ward 12",
+    "text": "Forged patta transfer with fake document on ancestral land in Chromepet Ward 12, urgent freeze needed."
+  },
+  {
+    "id": "CH-21",
+    "category": "multi_hazard",
+    "lang": "en",
+    "dept": "Electricity",
+    "urgency": "Critical",
+    "loc": "Thiruvanmiyur Ward 181",
+    "text": "Flooded pothole at Thiruvanmiyur Ward 181 has a submerged broken electric wire sparking in stagnant water near pedestrians."
+  },
+  {
+    "id": "CH-22",
+    "category": "ambiguous",
+    "lang": "en",
+    "dept": "Roads and Infrastructure",
+    "urgency": "High",
+    "loc": "Porur Main Road",
+    "text": "Water pipeline repair crew dug up Porur Main Road 2 weeks ago and left a deep open trench without barricades blocking buses."
+  },
+  {
+    "id": "CH-23",
+    "category": "ambiguous",
+    "lang": "en",
+    "dept": "Public Health",
+    "urgency": "High",
+    "loc": "Royapuram Ward 52",
+    "text": "Uncollected garbage and open drain behind Royapuram Ward 52 maternity clinic has caused 8 dengue cases this week."
+  },
+  {
+    "id": "CH-24",
+    "category": "multi_hazard",
+    "lang": "en",
+    "dept": "Public Transport",
+    "urgency": "Critical",
+    "loc": "Guindy Industrial Estate",
+    "text": "Brakes failed on MTC bus near Guindy Industrial Estate signal; bus mounted the divider and passengers are injured inside."
+  },
+  {
+    "id": "CH-25",
+    "category": "multi_hazard",
+    "lang": "en",
+    "dept": "Police and Public Safety",
+    "urgency": "Critical",
+    "loc": "Perambur Ward 70",
+    "text": "Armed gang fight and stone pelting happening right now near Perambur Ward 70 railway gate; commuters are trapped and injured."
+  },
+  {
+    "id": "CH-26",
+    "category": "ambiguous",
+    "lang": "en",
+    "dept": "Revenue and Land Records",
+    "urgency": "Critical",
+    "loc": "Madipakkam Ward 188",
+    "text": "Illegal bulldozer demolition of a widow's hut happening right now on disputed land in Madipakkam Ward 188 without court notice."
+  },
+  {
+    "id": "CH-27",
+    "category": "loc_conflict",
+    "lang": "en",
+    "dept": "Roads and Infrastructure",
+    "urgency": "Critical",
+    "loc": "T. Nagar Ward 136",
+    "text": "Massive 6-foot sinkhole opened up in the middle of T. Nagar Ward 136 arterial road; two motorcycles fell in this morning."
+  },
+  {
+    "id": "CH-28",
+    "category": "loc_conflict",
+    "lang": "en",
+    "dept": "Sanitation",
+    "urgency": "Critical",
+    "loc": "Anna Nagar Ward 101",
+    "text": "Overflowing raw sewage and medical waste dumped behind Anna Nagar Ward 101 primary school is flooding the playground."
+  },
+  {
+    "id": "CH-29",
+    "category": "medium",
+    "lang": "en",
+    "dept": "Electricity",
+    "urgency": "Medium",
+    "loc": "Kodambakkam Ward 130",
+    "text": "Twelve street lights along Kodambakkam Ward 130 main road have been non-functional for 10 days."
+  },
+  {
+    "id": "CH-30",
+    "category": "medium",
+    "lang": "en",
+    "dept": "Police and Public Safety",
+    "urgency": "Medium",
+    "loc": "Mylapore Ward 125",
+    "text": "Loud DJ music past 11:30 PM at Mylapore Ward 125 marriage hall is disturbing elderly residents and students."
+  },
+  {
+    "id": "CH-31",
+    "category": "medium",
+    "lang": "en",
+    "dept": "Public Transport",
+    "urgency": "Medium",
+    "loc": "Velachery Ward 179",
+    "text": "Buses frequently skip the Velachery Ward 179 stop between 8 AM and 9:30 AM, forcing commuters to wait over 45 minutes."
+  },
+  {
+    "id": "CH-32",
+    "category": "medium",
+    "lang": "en",
+    "dept": "Water Supply",
+    "urgency": "Medium",
+    "loc": "Adyar Ward 173",
+    "text": "Low water pressure in Adyar Ward 173 second cross street for the last two weeks; water only reaches ground floor taps."
+  }
+]
