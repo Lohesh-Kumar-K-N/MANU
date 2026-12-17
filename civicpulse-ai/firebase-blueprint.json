@@ -1,0 +1,192 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated municipal officer profile isolated per Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 254 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["officer"] },
+        "departmentFocus": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "departmentFocus", "createdAt", "updatedAt"]
+    },
+    "GmailConnection": {
+      "title": "GmailConnection",
+      "description": "Separate Gmail mailbox identity and sync status owned by an officer.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "gmailEmail": { "type": "string", "maxLength": 254 },
+        "status": { "type": "string", "enum": ["connected", "disconnected", "error"] },
+        "scopes": { "type": "array" },
+        "lastSyncAt": { "type": "string", "maxLength": 64 },
+        "importedCount": { "type": "number" },
+        "lastError": { "type": "string", "maxLength": 500 },
+        "syncQuery": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "gmailEmail", "status", "scopes", "lastSyncAt", "importedCount", "lastError", "syncQuery", "createdAt", "updatedAt"]
+    },
+    "OfficerSettings": {
+      "title": "OfficerSettings",
+      "description": "Per-officer AI configuration, thresholds, and configurable department destination addresses.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "aiModel": { "type": "string", "enum": ["gemini-3.5-flash-lite", "gemini-4-hydrogen"] },
+        "embeddingModel": { "type": "string", "enum": ["gemini-embedding-2", "gemini-embedding-001"] },
+        "similarityThreshold": { "type": "number" },
+        "autoGroupProposed": { "type": "boolean" },
+        "departmentEmails": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "aiModel", "embeddingModel", "similarityThreshold", "autoGroupProposed", "departmentEmails", "createdAt", "updatedAt"]
+    },
+    "Complaint": {
+      "title": "Complaint",
+      "description": "Synchronized email and AI triage record isolated per officer.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "gmailMessageId": { "type": "string", "maxLength": 160 },
+        "threadId": { "type": "string", "maxLength": 160 },
+        "sender": { "type": "string", "maxLength": 254 },
+        "subject": { "type": "string", "maxLength": 300 },
+        "bodyText": { "type": "string", "maxLength": 20000 },
+        "receivedAt": { "type": "string", "maxLength": 64 },
+        "isGrievance": { "type": "boolean" },
+        "relevanceReason": { "type": "string", "maxLength": 600 },
+        "summary": { "type": "string", "maxLength": 1200 },
+        "department": { "type": "string", "maxLength": 80 },
+        "urgency": { "type": "string", "enum": ["Low", "Medium", "High", "Critical", "Unknown"] },
+        "urgencyReason": { "type": "string", "maxLength": 800 },
+        "classificationReason": { "type": "string", "maxLength": 800 },
+        "location": { "type": "string", "maxLength": 240 },
+        "supportingDetails": { "type": "array" },
+        "confidence": { "type": "number" },
+        "embeddingDimensions": { "type": "number" },
+        "embeddingVector": { "type": "array" },
+        "processingStatus": { "type": "string", "enum": ["synced", "analyzed", "error", "irrelevant"] },
+        "reviewStatus": { "type": "string", "enum": ["unreviewed", "approved", "rejected", "routed"] },
+        "incidentId": { "type": "string", "maxLength": 128 },
+        "aiProvider": { "type": "string", "maxLength": 80 },
+        "aiModelUsed": { "type": "string", "maxLength": 80 },
+        "errorMessage": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "gmailMessageId", "threadId", "sender", "subject", "bodyText", "receivedAt", "isGrievance", "relevanceReason", "summary", "department", "urgency", "urgencyReason", "classificationReason", "location", "supportingDetails", "confidence", "embeddingDimensions", "embeddingVector", "processingStatus", "reviewStatus", "incidentId", "aiProvider", "aiModelUsed", "errorMessage", "createdAt", "updatedAt"]
+    },
+    "Incident": {
+      "title": "Incident",
+      "description": "Proposed or confirmed civic incident grouping semantically related complaints.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 240 },
+        "combinedSummary": { "type": "string", "maxLength": 2000 },
+        "department": { "type": "string", "maxLength": 80 },
+        "location": { "type": "string", "maxLength": 240 },
+        "complaintIds": { "type": "array" },
+        "reportCount": { "type": "number" },
+        "earliestDate": { "type": "string", "maxLength": 64 },
+        "latestDate": { "type": "string", "maxLength": 64 },
+        "urgency": { "type": "string", "enum": ["Low", "Medium", "High", "Critical"] },
+        "priorityLevel": { "type": "string", "enum": ["P1 - Immediate", "P2 - High", "P3 - Standard", "P4 - Routine"] },
+        "priorityScore": { "type": "number" },
+        "priorityBreakdown": { "type": "string", "maxLength": 1000 },
+        "groupingEvidence": { "type": "string", "maxLength": 1500 },
+        "avgSimilarity": { "type": "number" },
+        "reviewStatus": { "type": "string", "enum": ["proposed", "confirmed", "dismissed"] },
+        "approvedDepartment": { "type": "string", "maxLength": 80 },
+        "approvedPriority": { "type": "string", "maxLength": 40 },
+        "reviewedBy": { "type": "string", "maxLength": 254 },
+        "reviewedAt": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "combinedSummary", "department", "location", "complaintIds", "reportCount", "earliestDate", "latestDate", "urgency", "priorityLevel", "priorityScore", "priorityBreakdown", "groupingEvidence", "avgSimilarity", "reviewStatus", "approvedDepartment", "approvedPriority", "reviewedBy", "reviewedAt", "createdAt", "updatedAt"]
+    },
+    "RoutingLog": {
+      "title": "RoutingLog",
+      "description": "Immutable human-in-the-loop routing decision and verified email dispatch log.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "complaintId": { "type": "string", "maxLength": 128 },
+        "incidentId": { "type": "string", "maxLength": 128 },
+        "targetDepartment": { "type": "string", "maxLength": 80 },
+        "destinationEmail": { "type": "string", "maxLength": 254 },
+        "subject": { "type": "string", "maxLength": 300 },
+        "bodyPreview": { "type": "string", "maxLength": 2000 },
+        "decision": { "type": "string", "enum": ["approved_sent", "approved_failed", "rejected"] },
+        "approvedByUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "approvedByEmail": { "type": "string", "maxLength": 254 },
+        "deliveryMessageId": { "type": "string", "maxLength": 160 },
+        "errorMessage": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "complaintId", "incidentId", "targetDepartment", "destinationEmail", "subject", "bodyPreview", "decision", "approvedByUid", "approvedByEmail", "deliveryMessageId", "errorMessage", "createdAt"]
+    },
+    "EvaluationRun": {
+      "title": "EvaluationRun",
+      "description": "Measured evaluation benchmark result on labeled synthetic dataset.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "datasetSize": { "type": "number" },
+        "sampleEvaluated": { "type": "number" },
+        "modelUsed": { "type": "string", "maxLength": 80 },
+        "embeddingModelUsed": { "type": "string", "maxLength": 80 },
+        "similarityThreshold": { "type": "number" },
+        "departmentAccuracy": { "type": "number" },
+        "urgencyAccuracy": { "type": "number" },
+        "matchingPrecision": { "type": "number" },
+        "matchingRecall": { "type": "number" },
+        "groupingPurity": { "type": "number" },
+        "falseMatches": { "type": "number" },
+        "missedRelated": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "datasetSize", "sampleEvaluated", "modelUsed", "embeddingModelUsed", "similarityThreshold", "departmentAccuracy", "urgencyAccuracy", "matchingPrecision", "matchingRecall", "groupingPurity", "falseMatches", "missedRelated", "notes", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Employee account profile."
+    },
+    "/gmailConnections/{userId}": {
+      "schema": { "$ref": "#/entities/GmailConnection" },
+      "description": "Separate Gmail mailbox connection state per officer."
+    },
+    "/settings/{userId}": {
+      "schema": { "$ref": "#/entities/OfficerSettings" },
+      "description": "Officer AI and department routing destination settings."
+    },
+    "/complaints/{complaintId}": {
+      "schema": { "$ref": "#/entities/Complaint" },
+      "description": "Citizen grievance email and AI analysis records isolated by ownerId."
+    },
+    "/incidents/{incidentId}": {
+      "schema": { "$ref": "#/entities/Incident" },
+      "description": "Collective Grievance Intelligence incident clusters isolated by ownerId."
+    },
+    "/routingLogs/{logId}": {
+      "schema": { "$ref": "#/entities/RoutingLog" },
+      "description": "Immutable human-approved routing and forwarding audit trail."
+    },
+    "/evaluationRuns/{runId}": {
+      "schema": { "$ref": "#/entities/EvaluationRun" },
+      "description": "Measured synthetic evaluation run history."
+    }
+  }
+}

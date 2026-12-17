@@ -1,0 +1,6 @@
+{
+  "name": "CivicPulse AI",
+  "description": "Multi-user citizen grievance triage and Collective Grievance Intelligence platform for government officers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
